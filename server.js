@@ -1,15 +1,23 @@
 const express = require('express');
 const app = express();
-const port = 3000;
+const port = 2100;
 
 app.use(express.json());
 
 let animes = [
-	{ id: 1, nome: 'Kimetsu', codigo: 890 },
-	{ id: 2, nome: 'One Piece', codigo: 1523 },
-	{ id: 3, nome: 'Naruto', codigo: 2110 },
-	{ id: 4, nome: 'Thanos', codigo: 1805 }
+	{ id: 1, nome: 'Kimetsu', codigo: 890, idadeC: 14  },
+	{ id: 2, nome: 'One Piece', codigo: 1523, idadeC: 14 },
+	{ id: 3, nome: 'Naruto', codigo: 2110, idadeC: 14 },
+	{ id: 4, nome: 'Thanos', codigo: 1805, idadeC: 16 }
 ];
+
+app.get('/anime/QTD', (req, res) => {
+    res.json(animes.length)
+});
+app.get('/anime/media', (req, res) => {
+  const soma = animes.reduce((acc, a) => acc + a.idadeC, 0);
+  const media = soma / animes.length;
+res.json("A media das idades é"+ media)});
 
 app.get('/anime', (req, res) => {
 	res.json(animes);
@@ -59,19 +67,26 @@ app.get('/anime/:id', (req, res) => {
 	}
 });
 
-app.post('/anime', (req, res) => {
-	const { nome, codigo } = req.body;
-	if (!nome || !codigo) {
-		return res.status(400).json({ error: 'Nome e código são obrigatórios.' });
+app.post('/anime/inserir', (req, res) => {
+	let ADDAnimes;
+		if(Array.isArray(req.body)){
+		ADDAnimes = req.body;
+	}else{
+		ADDAnimes = [req.body];
+
 	}
-	const novoAnime = {
-		id: animes.length + 1,
-		nome,
-		codigo
-	};
-	animes.push(novoAnime);
-	res.status(201).json(novoAnime);
-});
+	ADDAnimes.forEach(item =>{
+
+		animes.push({
+			id: animes.length + 1,
+			nome: item.nome,
+			codigo: item.codigo,
+			idadeC: item.idadeC
+		});
+	});
+	 res.json(animes);
+})
+
 
 app.put('/anime/:id', (req, res) => {
 	const id = parseInt(req.params.id);
