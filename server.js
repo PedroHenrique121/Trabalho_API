@@ -8,16 +8,16 @@ let animes = [
 	{ id: 1, nome: 'Kimetsu', codigo: 890, idadeC: 14  },
 	{ id: 2, nome: 'One Piece', codigo: 1523, idadeC: 14 },
 	{ id: 3, nome: 'Naruto', codigo: 2110, idadeC: 14 },
-	{ id: 4, nome: 'Thanos', codigo: 1805, idadeC: 16 }
+	{ id: 4, nome: 'Food Wars', codigo: 1805, idadeC: 16 }
 ];
 
 app.get('/anime/QTD', (req, res) => {
-    res.json(animes.length)
+    res.json("A Quantidade de animes é: "+animes.length)
 });
 app.get('/anime/media', (req, res) => {
   const soma = animes.reduce((acc, a) => acc + a.idadeC, 0);
   const media = soma / animes.length;
-res.json("A media das idades é"+ media)});
+res.json("A media das idades é: "+ media)});
 
 app.get('/anime', (req, res) => {
 	res.json(animes);
@@ -40,7 +40,7 @@ app.get('/anime/ultima', (req, res) => {
 });
 
 app.get('/anime/par', (req, res) => {
-	const pares = animes.filter(a => a.codigo % 2 === 0);
+	const pares = animes.filter(a => (a.codigo +1) % 2 === 0);
 	if (pares.length > 0) {
 		res.json(pares);
 	} else {
@@ -49,7 +49,7 @@ app.get('/anime/par', (req, res) => {
 });
 
 app.get('/anime/impar', (req, res) => {
-	const impares = animes.filter(a => a.codigo % 2 !== 0);
+	const impares = animes.filter(a => (a.codigo+1) % 2 !== 0);
 	if (impares.length > 0) {
 		res.json(impares);
 	} else {
@@ -115,3 +115,16 @@ app.delete('/anime/:id', (req, res) => {
 app.listen(port, () => {
 	console.log(`Servidor em execução: http://localhost:${port}`);
 });
+/*{
+        "id": 34,
+        "nome":"Kakegurui",
+        "codigo": 1231,
+        "idadeC": 18
+    },
+    {
+        "id": 33,
+        "nome":"Shigenki no kyojin",
+        "codigo": 3421,
+        "idadeC": 11
+    }
+]*/
